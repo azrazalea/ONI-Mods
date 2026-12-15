@@ -73,8 +73,11 @@ APIVersion: $(APIVersion)
     <!-- Runtime content (anim/assets/translations) isn't in the repo — sync it from the installed
          workshop copy when the project declares its WorkshopId. archived_versions and the shipped
          DLL/metadata are excluded; ours from above win. -->
+    <!-- Prefer the installed workshop copy; otherwise fall back to Lib/<name>-content, unpacked from
+         the author's GitHub release zip (see Lib/README.md), so no workshop subscription is needed. -->
     <PropertyGroup Condition="'$(WorkshopId)' != ''">
       <WorkshopModDir>$(ModFolder)/../Steam/$(WorkshopId)</WorkshopModDir>
+      <WorkshopModDir Condition="!Exists('$(WorkshopModDir)') And Exists('$(MSBuildThisFileDirectory)Lib/$(TargetName)-content')">$(MSBuildThisFileDirectory)Lib/$(TargetName)-content</WorkshopModDir>
     </PropertyGroup>
     <ItemGroup Condition="'$(WorkshopId)' != ''">
       <WorkshopContentFiles
