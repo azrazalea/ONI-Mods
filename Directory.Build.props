@@ -2,7 +2,8 @@
 <Project>
 	<PropertyGroup>
 		<SteamFolder Condition="'$(OS)' == 'Windows_NT'">C:\Program Files (x86)\Steam</SteamFolder>
-		<SteamFolder Condition="'$(OS)' != 'Windows_NT'">$(HOME)/.steam/debian-installation</SteamFolder>
+		<SteamFolder Condition="'$(OS)' != 'Windows_NT' And Exists('$(HOME)/.steam/debian-installation/steamapps/common/OxygenNotIncluded')">$(HOME)/.steam/debian-installation</SteamFolder>
+		<SteamFolder Condition="'$(OS)' != 'Windows_NT' And '$(SteamFolder)' == ''">/mnt/data/SteamLibrary</SteamFolder>
 		<GameLibsFolder>$(SteamFolder)/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed</GameLibsFolder>
 		<PublicisedFolder>D:\Modding\OxygenNotIncluded\PublicisedLib</PublicisedFolder>
 		<ModFolder Condition="'$(OS)' == 'Windows_NT'">$(UserProfile)\Documents\Klei\OxygenNotIncluded\mods\dev</ModFolder>
