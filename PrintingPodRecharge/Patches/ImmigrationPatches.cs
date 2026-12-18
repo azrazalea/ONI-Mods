@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using System.Collections.Generic;
 using PrintingPodRecharge.Content.Cmps;
 using PrintingPodRecharge.Content.Items;
 
@@ -49,10 +50,11 @@ namespace PrintingPodRecharge.Patches
 		[HarmonyPatch("ConfigureCarePackages")]
 		public static class Immigration_ConfigureCarePackages_Patch
 		{
-			public static void Postfix(ref CarePackageInfo[] ___carePackages)
+			// Immigration.carePackages is a List<CarePackageInfo> since U5x (it was an array before).
+			public static void Postfix(List<CarePackageInfo> ___carePackages)
 			{
 				if (Mod.otherMods.IsSomeRerollModHere)
-					___carePackages = ___carePackages.AddToArray(new CarePackageInfo(BioInkConfig.DEFAULT, 2f, null));
+					___carePackages?.Add(new CarePackageInfo(BioInkConfig.DEFAULT, 2f, null));
 			}
 		}
 	}
